@@ -1,6 +1,5 @@
-
 var WA = '254111426065';
-var FALLBACK_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440"><rect width="800" height="440" fill="#1b263b"/><text x="400" y="225" font-family="Arial" font-size="34" fill="#ff6b35" text-anchor="middle">Mwamba Logistics</text></svg>');
+var FALLBACK_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440"><rect width="800" height="440" fill="#0d1b2a"/><text x="400" y="220" font-family="Arial" font-weight="700" font-size="34" fill="#ffffff" text-anchor="middle">Mwamba Logistics</text><rect x="372" y="245" width="56" height="5" fill="#c4471a"/></svg>');
 function imgFallback(el) { el.onerror = null; el.src = FALLBACK_IMG; }
 
 document.getElementById('yr').textContent = new Date().getFullYear();
@@ -17,14 +16,26 @@ function openWA(text) {
   window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
 }
 function validate(form) {
-  var ok = true;
+  var firstBad = null;
   form.querySelectorAll('[required]').forEach(function (f) {
     var bad = !f.value.trim();
     f.classList.toggle('is-invalid', bad);
-    if (bad) ok = false;
+    f.setAttribute('aria-invalid', bad);
+    if (bad && !firstBad) firstBad = f;
   });
-  return ok;
+  if (firstBad) firstBad.focus(); // take the visitor to the first missing field
+  return !firstBad;
 }
+
+// Remove the red highlight as soon as a field is filled in
+['input', 'change'].forEach(function (type) {
+  document.getElementById('quoteForm').addEventListener(type, function (e) {
+    if (e.target.value.trim()) {
+      e.target.classList.remove('is-invalid');
+      e.target.removeAttribute('aria-invalid');
+    }
+  });
+});
 
 document.getElementById('trackForm').addEventListener('submit', function (e) {
   e.preventDefault();
