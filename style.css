@@ -91,3 +91,41 @@ footer a:hover{color:var(--accent-light);text-decoration:underline}
   html{scroll-behavior:auto}
   *{transition:none!important;animation:none!important}
 }
+
+/* ---------- Responsive: all screen sizes ---------- */
+img,iframe{max-width:100%}
+h1,h2,h3,footer a{overflow-wrap:break-word}
+
+/* Phones and tablets: collapsed menu */
+@media (max-width:991.98px){
+  .navbar-collapse{max-height:calc(100vh - 72px);overflow-y:auto}
+  .nav-link{margin:0;padding:.75rem 0}
+  .navbar .btn{display:block;margin-bottom:.5rem}
+}
+
+/* Tablets */
+@media (min-width:768px) and (max-width:991.98px){
+  .hero{min-height:70vh}
+  .fleet-img{height:180px}
+}
+
+/* Small phones */
+@media (max-width:575.98px){
+  .navbar-brand{font-size:1.15rem}
+  .hero{min-height:auto;padding:7rem 0 4rem}
+  .hero h1{font-size:clamp(1.9rem,9vw,2.4rem)}
+  #home .d-flex .btn,.quote-section .d-flex .btn{width:100%}
+  footer .col-6{width:100%}
+}
+
+/* Phones held sideways */
+@media (orientation:landscape) and (max-height:500px){
+  .hero{min-height:auto;padding:6rem 0 3rem}
+  .hero h1{font-size:2rem;max-width:24ch}
+}
+
+/* Large desktop screens */
+@media (min-width:1600px){
+  html{font-size:112.5%}
+  .container{max-width:1440px}
+}
